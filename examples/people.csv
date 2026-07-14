@@ -1,0 +1,7 @@
+id,name,email,phone,signup_date,notes
+1,Ada Lovelace,ada@example.com,+1-202-555-0173,2026-01-04,"first user, VIP"
+2,Grace Hopper,grace@example.com,,2026-01-11,"note with a comma, and more"
+3,Alan Turing,,+44 20 7946 0958,2026-02-02,
+4,Katherine Johnson,katherine@example.com,202-555-0198,not-a-date,"line one
+line two"
+5,,anon@example.com,,2026-03-15,

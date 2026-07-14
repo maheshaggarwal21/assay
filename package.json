@@ -1,0 +1,27 @@
+{
+  "name": "assay",
+  "version": "0.1.0",
+  "description": "Vet a dataset before you trust it — schema, PII, quality, and an enforceable data contract for any CSV/JSON/JSONL file.",
+  "type": "module",
+  "bin": {
+    "assay": "bin/assay.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "data-quality",
+    "pii",
+    "data-contract",
+    "csv",
+    "json",
+    "schema",
+    "privacy",
+    "governance"
+  ],
+  "author": "Mahesh Aggarwal",
+  "license": "MIT"
+}
