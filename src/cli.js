@@ -3,7 +3,8 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const COMMANDS = {
-  profile: () => import('./commands/profile.js')
+  profile: () => import('./commands/profile.js'),
+  schema: () => import('./commands/schema.js')
 };
 
 const HELP = `assay — vet a dataset before you trust it
@@ -13,6 +14,8 @@ Usage: assay <command> <file> [options]
 Commands:
   profile   Summarize a dataset: format, row/column counts, per-column fill
             (assay profile <file>)
+  schema    Infer each column's type, format, nullability, cardinality, range
+            (assay schema <file> [--json])
   help      Show this help
   version   Show version
 

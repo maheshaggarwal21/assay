@@ -42,6 +42,29 @@ assay profile — people.csv  [csv ","]
     - notes  (60% filled)
 ```
 
+```
+assay schema examples/people.csv
+```
+
+```
+assay schema — people.csv  [csv]  5 rows
+  id : integer  [1 .. 5]
+      distinct=5  unique
+  email : email  [len 15-21]
+      distinct=4  nullable (1 null), unique
+  signup_date : string
+      distinct=5  unique, MIXED date:4 string:1
+  ...
+```
+
+`assay schema` infers each column's type (boolean, integer, number, uuid, email, url,
+datetime, date, string), nullability, cardinality (distinct/unique/constant), and range
+(numeric min–max, date span, or string lengths). `--json` emits the full machine-readable
+schema. Deliberate calls: `0`/`1` are integers, not booleans; leading-zero numerics
+(`007`, zip codes) stay strings — they're codes, and parsing them loses data; a column
+mixing types is reported as `string` with a `MIXED` drift flag rather than silently
+coerced. Empty strings carry no type signal but are counted separately from nulls.
+
 Supported inputs: `.csv` / `.tsv`, `.json` (an array of objects, or a single object),
 `.jsonl` / `.ndjson`. The format is taken from the extension, or sniffed from the content.
 The CSV reader handles quoted fields, embedded commas and newlines, escaped quotes, `;`/tab/`|`
@@ -51,8 +74,8 @@ as a present-but-empty string.
 ## Roadmap (v1 milestones)
 
 - [x] **M1 — ingest core** + `assay profile`
-- [ ] **M2 — schema inference**: per-column type (integer/number/bool/date/email/uuid/url/…),
-      format, nullability, cardinality → `assay schema`
+- [x] **M2 — schema inference**: per-column type (integer/number/bool/date/email/uuid/url/…),
+      nullability, cardinality, ranges → `assay schema`
 - [ ] **M3 — PII / sensitive-data report**: column-level detection (email, phone, SSN, card
       w/ Luhn, IP, secrets, name/address) with confidence + severity → `assay pii`
 - [ ] **M4 — data-quality report**: completeness, uniqueness (+ candidate keys), validity,
