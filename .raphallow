@@ -1,0 +1,5 @@
+# assay is itself a secret/PII detector: its pattern definitions and test
+# fixtures contain secret-SHAPED strings (canonical examples, never live keys).
+# Vetted by hand 2026-07-16; see M4 commit message.
+src/lib/pii.js
+test/pii.test.js
