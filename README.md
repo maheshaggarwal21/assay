@@ -65,6 +65,28 @@ schema. Deliberate calls: `0`/`1` are integers, not booleans; leading-zero numer
 mixing types is reported as `string` with a `MIXED` drift flag rather than silently
 coerced. Empty strings carry no type signal but are counted separately from nulls.
 
+```
+assay pii examples/people.csv
+```
+
+```
+assay pii — people.csv  [csv]  5 rows
+  email:
+    [MEDIUM] email  4 matches (100%)  confidence=high  e.g. ad…(15)
+  phone:
+    [MEDIUM] phone  3 matches (100%)  confidence=high  e.g. +1…(15)
+  ...
+  summary: 3 column(s) flagged — 0 critical, 3 medium, 0 low
+```
+
+`assay pii` finds personal and secret data before a file gets loaded, shipped, or shared:
+emails, phones, SSNs (SSA-validated), credit cards (Luhn-checked), IPs, and API keys /
+tokens / private keys (the same secret shapes as [raphael](https://github.com/maheshaggarwal21/raphael)'s
+scrubber). Patterns search *inside* free-text fields too, so one SSN buried in a notes
+column is still found. Column names like `dob` or `last_name` flag what content can't.
+Matched values are never echoed — samples are masked, secrets not shown at all. Exits 1
+on any critical finding (SSN, card, secret), so it can gate a pipeline.
+
 Supported inputs: `.csv` / `.tsv`, `.json` (an array of objects, or a single object),
 `.jsonl` / `.ndjson`. The format is taken from the extension, or sniffed from the content.
 The CSV reader handles quoted fields, embedded commas and newlines, escaped quotes, `;`/tab/`|`
@@ -76,7 +98,7 @@ as a present-but-empty string.
 - [x] **M1 — ingest core** + `assay profile`
 - [x] **M2 — schema inference**: per-column type (integer/number/bool/date/email/uuid/url/…),
       nullability, cardinality, ranges → `assay schema`
-- [ ] **M3 — PII / sensitive-data report**: column-level detection (email, phone, SSN, card
+- [x] **M3 — PII / sensitive-data report**: column-level detection (email, phone, SSN, card
       w/ Luhn, IP, secrets, name/address) with confidence + severity → `assay pii`
 - [ ] **M4 — data-quality report**: completeness, uniqueness (+ candidate keys), validity,
       consistency, numeric outliers → `assay quality`

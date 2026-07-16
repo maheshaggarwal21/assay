@@ -4,7 +4,8 @@ import path from 'node:path';
 
 const COMMANDS = {
   profile: () => import('./commands/profile.js'),
-  schema: () => import('./commands/schema.js')
+  schema: () => import('./commands/schema.js'),
+  pii: () => import('./commands/pii.js')
 };
 
 const HELP = `assay — vet a dataset before you trust it
@@ -16,6 +17,8 @@ Commands:
             (assay profile <file>)
   schema    Infer each column's type, format, nullability, cardinality, range
             (assay schema <file> [--json])
+  pii       Detect personal + secret data (email, phone, SSN, card, IP, keys);
+            exits 1 on critical findings (assay pii <file> [--json])
   help      Show this help
   version   Show version
 
