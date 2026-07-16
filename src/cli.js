@@ -5,7 +5,8 @@ import path from 'node:path';
 const COMMANDS = {
   profile: () => import('./commands/profile.js'),
   schema: () => import('./commands/schema.js'),
-  pii: () => import('./commands/pii.js')
+  pii: () => import('./commands/pii.js'),
+  quality: () => import('./commands/quality.js')
 };
 
 const HELP = `assay — vet a dataset before you trust it
@@ -19,6 +20,8 @@ Commands:
             (assay schema <file> [--json])
   pii       Detect personal + secret data (email, phone, SSN, card, IP, keys);
             exits 1 on critical findings (assay pii <file> [--json])
+  quality   Score completeness/validity/uniqueness/consistency + outliers
+            (assay quality <file> [--json] [--min <score>])
   help      Show this help
   version   Show version
 

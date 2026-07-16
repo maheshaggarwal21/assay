@@ -87,6 +87,28 @@ column is still found. Column names like `dob` or `last_name` flag what content 
 Matched values are never echoed — samples are masked, secrets not shown at all. Exits 1
 on any critical finding (SSN, card, secret), so it can gate a pipeline.
 
+```
+assay quality examples/people.csv
+```
+
+```
+assay quality — people.csv  [csv]  5 rows
+  overall : 94/100
+    completeness 80   validity 95.8   uniqueness 100   consistency 100
+  keys    : id (unique + fully filled)
+  issues:
+    [VALIDITY] signup_date: 1 value(s) not date (types: date:4 string:1)
+    [COMPLETENESS] phone: 2 missing (2 null, 0 empty)
+    ...
+```
+
+`assay quality` scores four dimensions — completeness (fill rates), validity (values that
+disagree with the column's inferred type), uniqueness (duplicate rows; also names candidate
+keys), consistency (stray whitespace, `Yes`/`yes` case-variants) — plus numeric outliers
+(IQR fences) as WATCH items that inform but don't count against the score. Every point lost
+maps to a concrete, itemized issue. `--min <score>` turns it into a pipeline gate (exit 1
+below the threshold).
+
 Supported inputs: `.csv` / `.tsv`, `.json` (an array of objects, or a single object),
 `.jsonl` / `.ndjson`. The format is taken from the extension, or sniffed from the content.
 The CSV reader handles quoted fields, embedded commas and newlines, escaped quotes, `;`/tab/`|`
@@ -100,7 +122,7 @@ as a present-but-empty string.
       nullability, cardinality, ranges → `assay schema`
 - [x] **M3 — PII / sensitive-data report**: column-level detection (email, phone, SSN, card
       w/ Luhn, IP, secrets, name/address) with confidence + severity → `assay pii`
-- [ ] **M4 — data-quality report**: completeness, uniqueness (+ candidate keys), validity,
+- [x] **M4 — data-quality report**: completeness, uniqueness (+ candidate keys), validity,
       consistency, numeric outliers → `assay quality`
 - [ ] **M5 — data contract**: emit an enforceable contract + redaction plan; validate a file
       against one (`assay check --contract`); `assay report` = everything
