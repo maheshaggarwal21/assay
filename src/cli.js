@@ -6,7 +6,10 @@ const COMMANDS = {
   profile: () => import('./commands/profile.js'),
   schema: () => import('./commands/schema.js'),
   pii: () => import('./commands/pii.js'),
-  quality: () => import('./commands/quality.js')
+  quality: () => import('./commands/quality.js'),
+  contract: () => import('./commands/contract.js'),
+  check: () => import('./commands/check.js'),
+  report: () => import('./commands/report.js')
 };
 
 const HELP = `assay — vet a dataset before you trust it
@@ -22,6 +25,12 @@ Commands:
             exits 1 on critical findings (assay pii <file> [--json])
   quality   Score completeness/validity/uniqueness/consistency + outliers
             (assay quality <file> [--json] [--min <score>])
+  contract  Emit the enforceable contract a known-good file implies
+            (assay contract <file> [--out <contract.json>])
+  check     Validate a file against a contract; exits 1 on violations
+            (assay check <file> --contract <contract.json> [--json])
+  report    Profile + schema + pii + quality in one run
+            (assay report <file>)
   help      Show this help
   version   Show version
 

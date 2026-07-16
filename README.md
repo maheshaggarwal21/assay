@@ -4,7 +4,7 @@
 you what's inside — the schema, any personal/sensitive data, the quality problems, and an
 enforceable data contract — so you never load, ship, or share a file blind.
 
-**Status: early development (v0.1).** Built as a fully offline, dependency-free CLI.
+**Status: v1 feature-complete.** Fully offline, dependency-free CLI — all five milestones shipped.
 
 ## Why
 
@@ -109,6 +109,29 @@ keys), consistency (stray whitespace, `Yes`/`yes` case-variants) — plus numeri
 maps to a concrete, itemized issue. `--min <score>` turns it into a pipeline gate (exit 1
 below the threshold).
 
+```
+assay contract examples/people.csv --out people.contract.json
+assay check new-export.csv --contract people.contract.json
+```
+
+```
+assay check — new-export.csv vs people.contract.json
+  [VIOLATION] id: duplicate values in a unique column
+  [VIOLATION] email: expected email, got string (mixed)
+  [VIOLATION] notes: undeclared critical PII: ssn
+  RESULT: FAIL — 3 violation(s), 0 warning(s)
+```
+
+`assay contract` turns what assay learned from a known-good file into an enforceable JSON
+contract: each column's type, whether it's required and unique, every PII finding *declared*
+(with a redaction action — drop critical, mask medium, review low), and a quality floor.
+`assay check` validates any future file against it and exits 1 on violations — a broken key,
+type drift, quality regression, or (the heart of it) **sensitive data the contract never
+declared**, even in a brand-new column. Integer data still satisfies a `number` contract;
+ranges are recorded but not enforced (new data legitimately extends them).
+
+`assay report <file>` runs everything — profile, schema, pii, quality — with one verdict.
+
 Supported inputs: `.csv` / `.tsv`, `.json` (an array of objects, or a single object),
 `.jsonl` / `.ndjson`. The format is taken from the extension, or sniffed from the content.
 The CSV reader handles quoted fields, embedded commas and newlines, escaped quotes, `;`/tab/`|`
@@ -124,7 +147,7 @@ as a present-but-empty string.
       w/ Luhn, IP, secrets, name/address) with confidence + severity → `assay pii`
 - [x] **M4 — data-quality report**: completeness, uniqueness (+ candidate keys), validity,
       consistency, numeric outliers → `assay quality`
-- [ ] **M5 — data contract**: emit an enforceable contract + redaction plan; validate a file
+- [x] **M5 — data contract**: emit an enforceable contract + redaction plan; validate a file
       against one (`assay check --contract`); `assay report` = everything
 
 ## Development
